@@ -212,6 +212,10 @@ PRODUCT_PACKAGES += \
     XiaomiParts
 
 # Display
+PRODUCT_PACKAGES += \
+    vendor.display.config@1.9 \
+    vendor.display.config@1.9.vendor
+
 PRODUCT_VENDOR_PROPERTIES += \
     persist.sys.sf.native_mode=269 \
     ro.vendor.display.paneltype=2 \

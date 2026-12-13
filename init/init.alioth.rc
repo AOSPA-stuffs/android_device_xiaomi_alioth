@@ -80,6 +80,16 @@ service vendor.audio-hal /vendor/bin/hw/android.hardware.audio.service
     socket audio_hw_socket seqpacket 0666 system system
     onrestart restart audioserver
 
+# Only Codec2 is used and the OMX service can't register since it's not
+# declared in the VINTF manifest, but build/make's base_vendor.mk still
+# installs it. Keep it from starting.
+service vendor.media.omx /vendor/bin/hw/android.hardware.media.omx@1.0-service
+    override
+    class main
+    user mediacodec
+    group camera drmrpc mediadrm audio
+    disabled
+
 service vendor.nv_mac /vendor/bin/nv_mac
     class late_start
     user system

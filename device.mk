@@ -325,6 +325,7 @@ SPAMMY_LOG_TAGS := \
     Codec2Client \
     MiStcImpl \
     SDM \
+    SDM-histogram \
     SRE \
     WifiHAL \
     WifiService \
@@ -333,6 +334,11 @@ SPAMMY_LOG_TAGS := \
     ForegroundUtils \
     sensors \
     sensors-hal \
+    libcitsensorservice@1.1-impl \
+    libsensor-displayalgo \
+    libsensor-parseRGB \
+    libsensor-ssccalapi \
+    vendor.qti.hardware.display.composer-service \
     a2dp_offload \
     bluetooth-a2dp \
     BluetoothMetrics \
@@ -355,9 +361,17 @@ SPAMMY_LOG_TAGS := \
     NearbySharing \
     GmsClient
 
-ifneq ($(TARGET_BUILD_VARIANT),eng)
+# Only on user builds, so userdebug keeps full logs for debugging.
+# To re-enable a tag at runtime: setprop log.tag.<tag> V
+ifeq ($(TARGET_BUILD_VARIANT),user)
 PRODUCT_VENDOR_PROPERTIES += \
     $(foreach tag,$(SPAMMY_LOG_TAGS),log.tag.$(tag)=E)
+
+# The stock audio HAL pushes ACDB calibration for every app type on each
+# stream start and the loader logs errors for every inactive one, so only
+# keep its fatal logs.
+PRODUCT_VENDOR_PROPERTIES += \
+    log.tag.ACDB-LOADER=F
 endif
 
 # Media

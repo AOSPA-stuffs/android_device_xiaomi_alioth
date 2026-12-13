@@ -158,6 +158,11 @@ PRODUCT_PACKAGES += \
 $(call soong_config_set,QTI_GPT_UTILS,USE_BSG_FRAMEWORK,false)
 
 # Camera
+PRODUCT_SYSTEM_PROPERTIES += \
+    persist.vendor.camera.privapp.list=com.google.android.apps.cameralite \
+    persist.camera.privapp.list=com.google.android.apps.cameralite \
+    vendor.camera.aux.packagelist=com.google.android.apps.cameralite
+
 PRODUCT_VENDOR_PROPERTIES += \
     camera.disable_zsl_mode=true
 

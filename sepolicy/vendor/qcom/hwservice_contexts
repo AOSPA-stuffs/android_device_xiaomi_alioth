@@ -1,0 +1,2 @@
+# Qualcomm data services client looks up the IMS factory under this name
+vendor.qti.ims.factor::IImsFactory    u:object_r:vendor_hal_imsfactory_hwservice:s0
